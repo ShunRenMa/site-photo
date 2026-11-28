@@ -208,10 +208,6 @@ watch(
   flex-direction: row-reverse;
   color: #fff;
   pointer-events: none;
-  font-family: 'Lora', serif;
-  font-optical-sizing: auto;
-  font-weight: 600;
-  font-style: normal;
   mix-blend-mode: difference;
 }
 
@@ -444,8 +440,6 @@ watch(
   transition:
     transform 0.6s cubic-bezier(0.76, 0, 0.24, 1),
     visibility 0.6s;
-  font-family: 'Lora', serif;
-  font-weight: 600;
 }
 
 .panel.is-open {
