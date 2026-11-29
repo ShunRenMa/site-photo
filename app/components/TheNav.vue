@@ -32,9 +32,13 @@ watch(open, (v) => {
 // 往下滑收起漢堡鈕，往上滑或回到頂端再出現
 let lastY = 0
 let ticking = false
+const navEl = ref<HTMLElement>()
+const navOffset = ref(0)
 
 function updateBurger() {
   const y = window.scrollY
+  const max = navEl.value?.offsetHeight ?? 0
+  navOffset.value = y <= 0 ? 0 : Math.min(Math.max(navOffset.value + y - lastY, 0), max)
   if (open.value) hidden.value = false
   else if (y > lastY && y > 80) hidden.value = true
   else if (y < lastY) hidden.value = false
@@ -72,12 +76,19 @@ watch(
       (el) => el && el.getClientRects().length > 0,
     )
     if (!target) return
-    const { top, left, width, height } = target.getBoundingClientRect()
+    // 選單撐滿整條，改用實際連結的範圍
+    const rects = [...(target === menuEl.value ? target.querySelectorAll('a') : [target])].map(
+      (el) => el.getBoundingClientRect(),
+    )
+    const top = Math.min(...rects.map((r) => r.top))
+    const left = Math.min(...rects.map((r) => r.left))
+    const right = Math.max(...rects.map((r) => r.right))
+    const bottom = Math.max(...rects.map((r) => r.bottom))
     wipeStyle.value = {
       top: `${top}px`,
       left: `${left}px`,
-      width: `${width}px`,
-      height: `${height}px`,
+      width: `${right - left}px`,
+      height: `${bottom - top}px`,
     }
   },
 )
@@ -85,7 +96,12 @@ watch(
 
 <template>
   <div class="nav_root">
-    <nav class="nav" :class="{ 'is-playing': isIntroDone }">
+    <nav
+      ref="navEl"
+      class="nav"
+      :class="{ 'is-playing': isIntroDone }"
+      :style="{ '--nav-offset': navOffset }"
+    >
       <div ref="menuEl" class="nav_menu">
         <ul class="nav_pages">
           <li v-for="page in pages" :key="page.name">
@@ -208,7 +224,16 @@ watch(
   flex-direction: row-reverse;
   color: #fff;
   pointer-events: none;
-  mix-blend-mode: difference;
+}
+
+/* 桌機：置中 + 漸層底，依捲動 px 收合 */
+@media (min-width: 769px) {
+  .nav {
+    justify-content: center;
+    padding-block: 12px 16px;
+    background: linear-gradient(rgb(0 0 0 / 30%), transparent);
+    transform: translateY(calc(var(--nav-offset, 0) * -1px));
+  }
 }
 
 .nav a {
@@ -273,17 +298,38 @@ watch(
 .nav_menu {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 50px;
 }
 
 .nav_pages,
 .nav_socials {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 50px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* 桌機：CONTACT 置中，HOME 靠左、社群靠右 */
+@media (min-width: 769px) {
+  .nav_menu {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    width: 100%;
+  }
+
+  .nav_pages {
+    display: contents;
+  }
+
+  .nav_pages li:first-child {
+    justify-self: end;
+  }
+
+  .nav_socials {
+    justify-self: start;
+  }
 }
 
 .nav_link {
