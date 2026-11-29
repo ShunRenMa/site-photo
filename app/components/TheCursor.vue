@@ -98,6 +98,7 @@ onBeforeUnmount(() => {
 .cursor {
 	--cursor-frame-color: #ffcdac;
 	--cursor-frame-width: 36px;
+	--cursor-frame-stroke: 2px;
 	--cursor-dot-color: #ffcdac;
 	--cursor-dot-size: 10px;
 	--cursor-plus-size: 10px;
@@ -143,7 +144,7 @@ onBeforeUnmount(() => {
 .cursor__frame path {
 	fill: none;
 	stroke: var(--cursor-frame-color);
-	stroke-width: 1px;
+	stroke-width: var(--cursor-frame-stroke);
 	vector-effect: non-scaling-stroke;
 }
 
