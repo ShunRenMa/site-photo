@@ -76,19 +76,12 @@ watch(
       (el) => el && el.getClientRects().length > 0,
     )
     if (!target) return
-    // 選單撐滿整條，改用實際連結的範圍
-    const rects = [...(target === menuEl.value ? target.querySelectorAll('a') : [target])].map(
-      (el) => el.getBoundingClientRect(),
-    )
-    const top = Math.min(...rects.map((r) => r.top))
-    const left = Math.min(...rects.map((r) => r.left))
-    const right = Math.max(...rects.map((r) => r.right))
-    const bottom = Math.max(...rects.map((r) => r.bottom))
+    const { top, left, width, height } = target.getBoundingClientRect()
     wipeStyle.value = {
       top: `${top}px`,
       left: `${left}px`,
-      width: `${right - left}px`,
-      height: `${bottom - top}px`,
+      width: `${width}px`,
+      height: `${height}px`,
     }
   },
 )
@@ -316,7 +309,6 @@ watch(
   .nav_menu {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
-    width: 100%;
   }
 
   .nav_pages {
