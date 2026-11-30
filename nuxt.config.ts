@@ -24,7 +24,7 @@ export default defineNuxtConfig({
 				{ rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
 				{
 					rel: 'stylesheet',
-					href: 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;700&family=Lora:wght@600&display=swap',
+					href: 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;700&display=swap',
 				},
 				{ rel: 'icon', href: '/favicon.ico', sizes: '16x16 32x32' },
 				{
