@@ -7,7 +7,7 @@ import p5 from '~/assets/images/loading/p5.webp'
 
 const emit = defineEmits<{ done: [] }>()
 
-const PRELOAD_TIMEOUT_MS = 3000
+const PRELOAD_TIMEOUT_MS = 4500
 const PHOTO_HOLD_MS = 200
 
 const word = "PAKA's Photography Portfolio"
