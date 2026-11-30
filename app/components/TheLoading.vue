@@ -7,7 +7,7 @@ import p5 from '~/assets/images/loading/p5.webp'
 
 const emit = defineEmits<{ done: [] }>()
 
-const PRELOAD_TIMEOUT_MS = 3000
+const PRELOAD_TIMEOUT_MS = 4500
 const PHOTO_HOLD_MS = 200
 
 const word = "PAKA's Photography Portfolio"
@@ -102,7 +102,7 @@ onMounted(async () => {
 .loading {
   --hole-w: 20vmin;
   --hole-h: 30vmin;
-  --word-duration: 2.5s;
+  --word-duration: 3.2s;
   --photo-enter-duration: 0.5s;
   position: fixed;
   inset: 0;
@@ -194,8 +194,8 @@ onMounted(async () => {
     filter: blur(20px);
   }
 
-  42%,
-  67% {
+  31.25%,
+  68.75% {
     opacity: 1;
     filter: blur(0);
   }
