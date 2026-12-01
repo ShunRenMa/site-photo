@@ -26,8 +26,10 @@ const about = {
   name: 'PAKA',
   nameSub: 'Shun Ren Ma',
   bio: [
-    '1995 年 7 月 3 日出生於高雄，現居台北。',
-    'Born on July 3, 1995 in Kaohsiung, he now lives in Taipei.',
+    '1995 年 7 月 3 日出生於高雄，現居台北，同時也是一名網頁工程師。',
+    '2022 年開始對記錄下漂亮的瞬間很感興趣，於是買了相機。',
+    'Born on July 3, 1995 in Kaohsiung, he now lives in Taipei and also works as a web engineer.',
+    'In 2022, he became fascinated with capturing beautiful moments and bought a camera.',
   ],
   // 預設沿用首頁 footer 的介紹，要不同可直接改成字串
   paragraphs: [site.introZh, site.introEn],
@@ -150,6 +152,12 @@ onBeforeUnmount(() => {
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  animation: banner-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
+}
+
+@keyframes banner-in {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: none; }
 }
 
 .about {
@@ -339,5 +347,7 @@ onBeforeUnmount(() => {
 
   .link::after,
   .icon { transition: none; }
+
+  .banner img { animation: none; }
 }
 </style>
