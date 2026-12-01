@@ -64,6 +64,8 @@ const props = defineProps<{ isIntroDone: boolean, dark?: boolean }>()
 const menuEl = ref<HTMLElement>()
 const burgerEl = ref<HTMLElement>()
 const wipeStyle = ref<Record<string, string>>()
+// 每次開場換 key，讓刷入動畫重跑
+const wipeKey = ref(0)
 
 watch(
   () => props.isIntroDone,
@@ -74,6 +76,7 @@ watch(
     )
     if (!target) return
     const { top, left, width, height } = target.getBoundingClientRect()
+    wipeKey.value++
     wipeStyle.value = {
       top: `${top}px`,
       left: `${left}px`,
@@ -187,7 +190,7 @@ watch(
       <span /><span /><span />
     </button>
 
-    <div v-if="wipeStyle" class="nav_wipe" :style="wipeStyle" aria-hidden="true" />
+    <div v-if="wipeStyle" :key="wipeKey" class="nav_wipe" :style="wipeStyle" aria-hidden="true" />
   </div>
 </template>
 

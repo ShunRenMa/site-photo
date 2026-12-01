@@ -54,6 +54,8 @@ useHead({
 })
 
 const isIntroDone = useState('introDone', () => false)
+// 每次進首頁都重播開場
+isIntroDone.value = false
 const backgroundColor = ref('#e3e9e9')
 
 const lockScroll = useScrollLock()
