@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import portrait from '~/assets/images/contact/portrait.webp'
+// 上方大圖
+import bannerImg from '~/assets/images/contact/portrait.webp'
+// 簡介旁四張拼貼，換圖改這幾行路徑即可
+import collageMain from '~/assets/images/contact/DSC02581.webp'
+import collageSub from '~/assets/images/contact/IMG_0094.webp'
+import collageMini from '~/assets/images/contact/IMG_5563.webp'
+import collageCorner from '~/assets/images/contact/DSC08670.webp'
 import { pageTransition } from '~/utils/pageTransition'
 
 definePageMeta({ pageTransition, navDark: true })
@@ -31,16 +37,15 @@ const about = {
     'Born on July 3, 1995 in Kaohsiung, he now lives in Taipei and also works as a web engineer.',
     'In 2022, he became fascinated with capturing beautiful moments and bought a camera.',
   ],
-  // 預設沿用首頁 footer 的介紹，要不同可直接改成字串
-  paragraphs: [site.introZh, site.introEn],
   backHome: 'BACK HOME',
 }
 
-// 先用同一張佔位，之後再換；speed 為相對捲動距離的視差比例，越前層越快
+// main 中間、sub 左下、mini 右上、corner 右下；speed 為相對捲動距離的視差比例，越前層越快
 const collage = [
-  { src: portrait, cls: 'main', speed: 0.15 },
-  { src: portrait, cls: 'sub', speed: 0.21 },
-  { src: portrait, cls: 'mini', speed: 0.27 },
+  { src: collageMain, cls: 'main', speed: 0.15 },
+  { src: collageSub, cls: 'sub', speed: 0.21 },
+  { src: collageMini, cls: 'mini', speed: 0.27 },
+  { src: collageCorner, cls: 'corner', speed: 0.24 },
 ]
 
 const collageEl = ref<HTMLElement>()
@@ -81,7 +86,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="contact">
     <div class="banner">
-      <img :src="portrait" alt="Paka 的自拍照" width="1200" height="1600">
+      <img :src="bannerImg" alt="Paka 的自拍照">
     </div>
 
     <section class="about">
@@ -92,10 +97,14 @@ onBeforeUnmount(() => {
         <p class="bio">
           <template v-for="(line, i) in about.bio" :key="i"><br v-if="i">{{ line }}</template>
         </p>
-        <p v-for="(text, i) in about.paragraphs" :key="i">{{ text }}</p>
-        <a class="icon" :href="site.instagram" target="_blank" rel="noopener" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="site.instagramIcon" /></svg>
-        </a>
+        <div class="icons">
+          <a class="icon" :href="site.instagram" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="site.instagramIcon" /></svg>
+          </a>
+          <a class="icon" :href="`mailto:${site.email}`" aria-label="Mail">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="site.mailIcon" /></svg>
+          </a>
+        </div>
       </div>
 
       <div ref="collageEl" class="collage">
@@ -201,8 +210,13 @@ onBeforeUnmount(() => {
   margin: 1.4em 0;
 }
 
+.icons {
+  display: flex;
+  gap: 20px;
+}
+
 .icon {
-  display: inline-block;
+  display: block;
   color: #050505;
   transition: opacity 0.4s ease;
 }
@@ -238,7 +252,7 @@ onBeforeUnmount(() => {
 
 .collage .sub {
   top: 47%;
-  left: 0;
+  left: -8%;
   width: 45%;
 }
 
@@ -246,6 +260,12 @@ onBeforeUnmount(() => {
   top: 0;
   left: 71%;
   width: 29%;
+}
+
+.collage .corner {
+  top: 72%;
+  left: 68%;
+  width: 32%;
 }
 
 .top {

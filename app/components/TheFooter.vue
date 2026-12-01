@@ -4,7 +4,7 @@ import bg from '~/assets/images/photobook/20251028-DSC03303.webp'
 
 <template>
     <div class="ending">
-        <img class="bg" :src="bg" alt="">
+        <div class="bg"><img :src="bg" alt=""></div>
         <div class="thanks">
             <span class="small">Once again, a HUGE</span>
             <span class="big">THANK YOU!</span>
@@ -21,7 +21,6 @@ import bg from '~/assets/images/photobook/20251028-DSC03303.webp'
                         </ul>
                     </div>
                     <div class="nav_item copy_right_item">
-                        <p class="intro">{{ site.introZh }}<br>{{ site.introEn }}</p>
                         <p>{{ site.copyRight }}</p>
                     </div>
                 </div>
@@ -44,22 +43,26 @@ import bg from '~/assets/images/photobook/20251028-DSC03303.webp'
 .bg {
     position: absolute;
     inset: 0;
+}
+
+.bg img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
     animation: breathe 6s ease-in-out infinite alternate;
 }
 
-@keyframes breathe {
-    from { scale: 1.1; }
-    to { scale: 1; }
-}
-
-.ending::after {
+.bg::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: rgb(0 0 0 / 20%);
+    background: rgb(0 0 0 / 30%);
+}
+
+@keyframes breathe {
+    from { scale: 1.1; }
+    to { scale: 1; }
 }
 
 .thanks {
@@ -123,11 +126,6 @@ li { list-style: none; }
 
 p { margin: 0; }
 
-.intro {
-    order: 1;
-    margin-top: 0.6em;
-}
-
 a {
     position: relative;
     color: inherit;
@@ -177,15 +175,10 @@ a:hover::after {
         margin-top: 8cqw;
         text-align: center;
     }
-
-    .intro {
-        order: 0;
-        margin: 0 0 0.6em;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .bg { animation: none; }
+    .bg img { animation: none; }
     a::after { transition: none; }
 }
 </style>
