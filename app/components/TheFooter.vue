@@ -1,19 +1,10 @@
 <script setup lang="ts">
 import bg from '~/assets/images/photobook/20251028-DSC03303.webp'
-
-const navArray = [
-    [{ name: 'HOME', url: 'https://photography.alupaka.tw/' }],
-    [{ name: 'CONTACT', url: 'mailto:e12813726@gmail.com' }],
-    [{ name: 'INSTAGRAM', url: 'https://www.instagram.com/paka.ph_024/' }],
-]
-const introZh = '台北街頭與人像攝影師，喜歡旅行，也常在旅途中記錄珍貴的畫面。'
-const intro = 'Paka is a Taipei-based street and portrait photographer who loves to travel, capturing precious moments along the way.'
-const copyRight = '© 2026 ShunRen Ma.'
 </script>
 
 <template>
     <div class="ending">
-        <img class="bg" :src="bg" alt="">
+        <div class="bg"><img :src="bg" alt=""></div>
         <div class="thanks">
             <span class="small">Once again, a HUGE</span>
             <span class="big">THANK YOU!</span>
@@ -21,22 +12,16 @@ const copyRight = '© 2026 ShunRen Ma.'
         <footer>
             <div class="footer_content">
                 <div class="nav_area">
-                    <div v-for="(group, index) in navArray" :key="index" class="nav_item">
+                    <div v-for="item in site.nav" :key="item.name" class="nav_item">
                         <ul>
-                            <li v-for="(item, i) in group" :key="i">
+                            <li>
                                 <NuxtLink v-if="item.url.startsWith('/')" :to="item.url">{{ item.name }}</NuxtLink>
-                                <a
-                                    v-else
-                                    :href="item.url"
-                                    :target="item.url.startsWith('http') && item.name !== 'HOME' ? '_blank' : undefined"
-                                    rel="noopener"
-                                >{{ item.name }}</a>
+                                <a v-else :href="item.url" target="_blank" rel="noopener">{{ item.name }}</a>
                             </li>
                         </ul>
                     </div>
                     <div class="nav_item copy_right_item">
-                        <p class="intro">{{ introZh }}<br>{{ intro }}</p>
-                        <p>{{ copyRight }}</p>
+                        <p>{{ site.copyRight }}</p>
                     </div>
                 </div>
             </div>
@@ -58,22 +43,26 @@ const copyRight = '© 2026 ShunRen Ma.'
 .bg {
     position: absolute;
     inset: 0;
+}
+
+.bg img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
     animation: breathe 6s ease-in-out infinite alternate;
 }
 
-@keyframes breathe {
-    from { scale: 1.1; }
-    to { scale: 1; }
-}
-
-.ending::after {
+.bg::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: rgb(0 0 0 / 20%);
+    background: rgb(0 0 0 / 30%);
+}
+
+@keyframes breathe {
+    from { scale: 1.1; }
+    to { scale: 1; }
 }
 
 .thanks {
@@ -137,11 +126,6 @@ li { list-style: none; }
 
 p { margin: 0; }
 
-.intro {
-    order: 1;
-    margin-top: 0.6em;
-}
-
 a {
     position: relative;
     color: inherit;
@@ -191,15 +175,10 @@ a:hover::after {
         margin-top: 8cqw;
         text-align: center;
     }
-
-    .intro {
-        order: 0;
-        margin: 0 0 0.6em;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .bg { animation: none; }
+    .bg img { animation: none; }
     a::after { transition: none; }
 }
 </style>
