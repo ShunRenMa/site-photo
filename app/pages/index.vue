@@ -1,6 +1,10 @@
 <script setup lang="ts">
+import { pageTransition } from '~/utils/pageTransition'
+
+definePageMeta({ pageTransition })
+
 const siteUrl = 'https://photography.alupaka.tw/'
-const description = '台北街頭與人像攝影師 Paka，喜歡旅行，在旅途中記錄珍貴的畫面。Taipei-based street & portrait photographer who loves to travel.'
+const description = '台北旅遊與街頭攝影師 Paka，偶爾也拍人像，在旅途中記錄珍貴的畫面。Taipei-based travel & street photographer who occasionally shoots portraits.'
 
 useSeoMeta({
   description,
@@ -34,7 +38,7 @@ useHead({
             alternateName: 'Shun Ren Ma',
             jobTitle: 'Photographer',
             description,
-            knowsAbout: ['Street Photography', 'Portrait Photography', 'Travel Photography'],
+            knowsAbout: ['Travel Photography', 'Street Photography', 'Portrait Photography'],
             address: {
               '@type': 'PostalAddress',
               addressLocality: 'Taipei',
@@ -49,7 +53,7 @@ useHead({
   ],
 })
 
-const isIntroDone = ref(false)
+const isIntroDone = useState('introDone', () => false)
 const backgroundColor = ref('#e3e9e9')
 
 const lockScroll = useScrollLock()
@@ -60,7 +64,6 @@ onBeforeUnmount(() => lockScroll(false))
 <template>
   <div class="home">
     <TheLoading v-if="!isIntroDone" @done="isIntroDone = true" />
-    <TheNav :is-intro-done="isIntroDone" />
     <div>
       <TheHero :is-intro-done="isIntroDone" @ready="lockScroll(false)" />
     </div>
@@ -76,7 +79,6 @@ onBeforeUnmount(() => lockScroll(false))
 
 <style scoped>
 .home {
-  --nav-delay: 0.4s;
   --brand-delay: 0.6s;
   --title-delay: 0.8s;
   --scroll-delay: 2s;

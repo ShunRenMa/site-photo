@@ -1,14 +1,5 @@
 <script setup lang="ts">
 import bg from '~/assets/images/photobook/20251028-DSC03303.webp'
-
-const navArray = [
-    [{ name: 'HOME', url: 'https://photography.alupaka.tw/' }],
-    [{ name: 'CONTACT', url: 'mailto:e12813726@gmail.com' }],
-    [{ name: 'INSTAGRAM', url: 'https://www.instagram.com/paka.ph_024/' }],
-]
-const introZh = '台北街頭與人像攝影師，喜歡旅行，也常在旅途中記錄珍貴的畫面。'
-const intro = 'Paka is a Taipei-based street and portrait photographer who loves to travel, capturing precious moments along the way.'
-const copyRight = '© 2026 ShunRen Ma.'
 </script>
 
 <template>
@@ -21,22 +12,17 @@ const copyRight = '© 2026 ShunRen Ma.'
         <footer>
             <div class="footer_content">
                 <div class="nav_area">
-                    <div v-for="(group, index) in navArray" :key="index" class="nav_item">
+                    <div v-for="item in site.nav" :key="item.name" class="nav_item">
                         <ul>
-                            <li v-for="(item, i) in group" :key="i">
+                            <li>
                                 <NuxtLink v-if="item.url.startsWith('/')" :to="item.url">{{ item.name }}</NuxtLink>
-                                <a
-                                    v-else
-                                    :href="item.url"
-                                    :target="item.url.startsWith('http') && item.name !== 'HOME' ? '_blank' : undefined"
-                                    rel="noopener"
-                                >{{ item.name }}</a>
+                                <a v-else :href="item.url" target="_blank" rel="noopener">{{ item.name }}</a>
                             </li>
                         </ul>
                     </div>
                     <div class="nav_item copy_right_item">
-                        <p class="intro">{{ introZh }}<br>{{ intro }}</p>
-                        <p>{{ copyRight }}</p>
+                        <p class="intro">{{ site.introZh }}<br>{{ site.introEn }}</p>
+                        <p>{{ site.copyRight }}</p>
                     </div>
                 </div>
             </div>
