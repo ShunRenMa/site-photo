@@ -12,7 +12,7 @@ import { pageTransition } from '~/utils/pageTransition'
 
 definePageMeta({ pageTransition, navDark: true })
 
-const pageUrl = 'https://photography.alupaka.tw/contact'
+const pageUrl = 'https://photography.alupaka.tw/contact/'
 const description = '聯絡台北旅遊與街頭攝影師 Paka。Get in touch with Paka, a Taipei-based travel & street photographer.'
 
 useSeoMeta({
