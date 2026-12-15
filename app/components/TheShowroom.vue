@@ -110,13 +110,11 @@ onMounted(() => {
             .fromTo('.roll-lead img', { scale: 1 }, { scale: 1.05, duration: C.roll }, '<')
             // footer 縮圖從下方升到右下，再放大到滿版
             .fromTo('.end', {
-                width: () => W() * C.endSize,
-                height: () => H() * C.endSize,
-                right: () => W() * 0.04,
-                bottom: () => H() * 0.04,
-                y: () => H(),
-            }, { y: 0, ease: 'power2.out', duration: C.footIn }, `-=${C.footIn}`)
-            .to('.end', { width: W, height: H, right: 0, bottom: 0, ease: 'power2.inOut', duration: C.expand })
+                scale: C.endSize,
+                x: () => -W() * 0.04,
+                y: () => H() * 0.96,
+            }, { y: () => -H() * 0.04, ease: 'power2.out', duration: C.footIn }, `-=${C.footIn}`)
+            .to('.end', { scale: 1, x: 0, y: 0, ease: 'power2.inOut', duration: C.expand })
             .to({}, { duration: C.endHold })
 
         ScrollTrigger.create({
@@ -301,6 +299,7 @@ onBeforeUnmount(() => mm?.revert())
     right: 0;
     bottom: 0;
     z-index: 2;
+    transform-origin: 100% 100%;
 }
 
 @media (max-width: 767px) {

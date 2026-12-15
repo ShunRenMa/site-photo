@@ -71,19 +71,8 @@ onMounted(() => {
     mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
         const W = () => innerWidth
         const H = () => innerHeight
-        // 四張的最終位置 [left, top, width, height]，順序同 template
-        const rect = (i: number) => [
-            [0, 0, W() * 0.36, H() / 2],
-            [0, H() / 2, W() * 0.36, H() / 2],
-            [W() * 0.36, 0, W() * 0.32, H()],
-            [W() * 0.68, 0, W() * 0.32, H()],
-        ][i]!
-        // 進場時的小圖：在各自的格子裡縮成 K 倍置中
+        // 進場時的小圖：在各自的格子（CSS 定位）裡縮成 K 倍置中
         const K = 0.4
-        const small = (i: number) => {
-            const [x, y, w, h] = rect(i) as [number, number, number, number]
-            return [x + w * (1 - K) / 2, y + h * (1 - K) / 2, w * K, h * K]
-        }
 
         const C = CONFIG
         const at = (v: number) => `top ${v * 100}%`
@@ -116,19 +105,11 @@ onMounted(() => {
         })
             // 四張小圖從右邊一起進場，越左邊的跑越快
             .fromTo('.s1 .ph', {
-                left: W,
-                top: (i: number) => small(i)[1]!,
-                width: (i: number) => small(i)[2]!,
-                height: (i: number) => small(i)[3]!,
-            }, { left: (i: number) => small(i)[0]!, duration: C.enter })
+                x: (_: number, el: HTMLElement) => W() - el.offsetLeft - el.offsetWidth * (1 - K) / 2,
+                scale: K,
+            }, { x: 0, scale: K, duration: C.enter })
             // 在各自格子裡展開填滿
-            .to('.s1 .ph', {
-                left: (i: number) => rect(i)[0]!,
-                top: (i: number) => rect(i)[1]!,
-                width: (i: number) => rect(i)[2]!,
-                height: (i: number) => rect(i)[3]!,
-                duration: C.expand,
-            })
+            .to('.s1 .ph', { scale: 1, duration: C.expand })
         zoomIn(tl, '.s1 .ph img', C.zoom, '>')
         tl.to({}, { duration: C.hold })
             // 灰色層由右往左刷過去
