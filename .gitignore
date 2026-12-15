@@ -153,3 +153,6 @@ vite.config.ts.timestamp-*
 
 
 file/*
+*/unused-images/*
+# 暫不使用的圖片
+unused-images/
