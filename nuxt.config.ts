@@ -26,14 +26,13 @@ export default defineNuxtConfig({
 				{ property: 'og:image:width', content: '1200' },
 				{ property: 'og:image:height', content: '630' },
 				{ name: 'twitter:card', content: 'summary_large_image' },
+				{
+					name: 'design-note',
+					content:
+						'以下為刻意的設計：首頁開場動畫與期間的捲動鎖定；預先載入下一支影片，讓換片不中斷；桌機相簿整章一起載入，避免捲動時出現空白；固定捲動區使用 GSAP ScrollTrigger。Intentional design choices: the home intro animation and its scroll lock; preloading the next hero video for seamless switching; loading each desktop photobook chapter at once to avoid blank frames; pinned scroll sections built with GSAP ScrollTrigger.',
+				},
 			],
 			link: [
-				{ rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-				{ rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-				{
-					rel: 'stylesheet',
-					href: 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;700&display=swap',
-				},
 				{ rel: 'icon', href: '/favicon.ico', sizes: '16x16 32x32' },
 				{
 					rel: 'icon',

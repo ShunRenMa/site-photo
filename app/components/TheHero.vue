@@ -4,7 +4,7 @@ import guting2 from '~/assets/video/guting2.mp4'
 import guting1Poster from '~/assets/images/hero/guting1.webp'
 import guting2Poster from '~/assets/images/hero/guting2.webp'
 
-const props = defineProps<{ isIntroDone: boolean }>()
+const props = defineProps<{ isIntroDone: boolean; canPlay: boolean }>()
 const emit = defineEmits<{ ready: [] }>()
 
 watch(() => props.isIntroDone, (done) => {
@@ -32,8 +32,14 @@ function setVideoEl(el: unknown, index: number) {
 }
 
 function playActive() {
+  if (!props.canPlay) return
   videoEls[activeIndex.value]?.play().catch(() => {})
 }
+
+// 黑幕打開才開播，避免在幕後先播掉
+watch(() => props.canPlay, () => {
+  if (isHeroVisible) playActive()
+})
 
 function preloadNext(index: number) {
   const next = videoEls[(index + 1) % videos.length]

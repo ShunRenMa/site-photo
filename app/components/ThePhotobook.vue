@@ -3,13 +3,20 @@ const photoFiles = import.meta.glob<string>('~/assets/images/photobook/*.webp', 
 const photoMap = Object.fromEntries(
     Object.entries(photoFiles).map(([path, src]) => [path.split('/').pop()!.replace('.webp', ''), src]),
 )
-const toPhotos = (ids: string[]) => ids.map(id => ({ id, src: photoMap[id]! }))
+// 沒列到的都是 3:2 橫式
+const portraitIds = ['DSC03902', 'DSC03753', '20251029-DSC03373', '20260208-DSC04966', 'DSC01588-2', 'DSC01597']
+const sizeOf = (id: string) => {
+    if (portraitIds.includes(id)) return { w: 1200, h: 1800 }
+    if (id === 'DSC06436') return { w: 1800, h: 1350 }
+    return { w: 1800, h: 1200 }
+}
+const toPhotos = (ids: string[]) => ids.map(id => ({ id, src: photoMap[id]!, ...sizeOf(id) }))
 
 type Photobook = {
     title: string[]
     paragraphs: string[]
     paragraphsEn?: string[]
-    photos: { id: string, src: string }[]
+    photos: { id: string, src: string, w: number, h: number }[]
 }
 
 const photobooks: Record<string, Photobook> = {
@@ -188,6 +195,9 @@ onBeforeUnmount(() => {
           >
             <img
               :src="photo.src"
+              :width="photo.w"
+              :height="photo.h"
+              :style="{ '--ratio': photo.w / photo.h }"
               alt=""
               class="photobook__img"
               decoding="async"
@@ -222,6 +232,8 @@ onBeforeUnmount(() => {
             :key="photo.id"
             v-reveal
             :src="photo.src"
+            :width="photo.w"
+            :height="photo.h"
             :alt="altOf(photo.id)"
             class="photobook__photo"
             loading="lazy"
@@ -370,9 +382,8 @@ onBeforeUnmount(() => {
 
 .photobook__img {
   display: block;
-  width: auto;
-  max-width: 100%;
-  max-height: 70vh;
+  width: min(100%, 70vh * var(--ratio));
+  height: auto;
 }
 
 .photobook__content--reverse .photobook__img {
@@ -421,6 +432,7 @@ onBeforeUnmount(() => {
   .photobook__photo {
     display: block;
     width: 100%;
+    height: auto;
   }
 }
 
