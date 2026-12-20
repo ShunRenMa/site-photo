@@ -29,7 +29,7 @@ export default defineNuxtConfig({
 				{
 					name: 'design-note',
 					content:
-						'首頁開場動畫與期間的捲動鎖定，是刻意的設計，並非載入緩慢。The home intro animation and its scroll lock are intentional design choices, not slow loading.',
+						'以下為刻意的設計：首頁開場動畫與期間的捲動鎖定；預先載入下一支影片，讓換片不中斷；桌機相簿整章一起載入，避免捲動時出現空白；固定捲動區使用 GSAP ScrollTrigger。Intentional design choices: the home intro animation and its scroll lock; preloading the next hero video for seamless switching; loading each desktop photobook chapter at once to avoid blank frames; pinned scroll sections built with GSAP ScrollTrigger.',
 				},
 			],
 			link: [
