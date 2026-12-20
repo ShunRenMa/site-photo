@@ -2,6 +2,14 @@
 export default defineNuxtConfig({
 	compatibilityDate: '2025-07-15',
 	devtools: { enabled: true },
+	hooks: {
+		// 圖片、影片不 prefetch，捲到再由 <img>/<video> 載入
+		'build:manifest'(manifest) {
+			for (const chunk of Object.values(manifest)) {
+				if (chunk.resourceType === 'image' || chunk.resourceType === 'video') chunk.prefetch = false
+			}
+		},
+	},
 	css: ['~/assets/css/main.css', '~/assets/css/reveal.css'],
 	app: {
 		head: {

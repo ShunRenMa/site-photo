@@ -4,7 +4,7 @@ import bg from '~/assets/images/photobook/20251028-DSC03303.webp'
 
 <template>
     <div class="ending">
-        <div class="bg"><img :src="bg" alt=""></div>
+        <div class="bg"><img loading="lazy" :src="bg" alt=""></div>
         <div class="thanks">
             <span class="small">Once again, a HUGE</span>
             <span class="big">THANK YOU!</span>

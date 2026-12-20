@@ -69,21 +69,12 @@ onMounted(() => {
 
     mm = gsap.matchMedia(root.value)
     mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+        // 被裁掉的 lazy 圖不會自己載入，接近時提前載入避免刷出時空白
+        const stopPreloads = [gallery.value!, s3.value!].map(preloadWhenNear)
         const W = () => innerWidth
         const H = () => innerHeight
-        // 四張的最終位置 [left, top, width, height]，順序同 template
-        const rect = (i: number) => [
-            [0, 0, W() * 0.36, H() / 2],
-            [0, H() / 2, W() * 0.36, H() / 2],
-            [W() * 0.36, 0, W() * 0.32, H()],
-            [W() * 0.68, 0, W() * 0.32, H()],
-        ][i]!
-        // 進場時的小圖：在各自的格子裡縮成 K 倍置中
+        // 進場時的小圖：在各自的格子（CSS 定位）裡縮成 K 倍置中
         const K = 0.4
-        const small = (i: number) => {
-            const [x, y, w, h] = rect(i) as [number, number, number, number]
-            return [x + w * (1 - K) / 2, y + h * (1 - K) / 2, w * K, h * K]
-        }
 
         const C = CONFIG
         const at = (v: number) => `top ${v * 100}%`
@@ -116,19 +107,11 @@ onMounted(() => {
         })
             // 四張小圖從右邊一起進場，越左邊的跑越快
             .fromTo('.s1 .ph', {
-                left: W,
-                top: (i: number) => small(i)[1]!,
-                width: (i: number) => small(i)[2]!,
-                height: (i: number) => small(i)[3]!,
-            }, { left: (i: number) => small(i)[0]!, duration: C.enter })
+                x: (_: number, el: HTMLElement) => W() - el.offsetLeft - el.offsetWidth * (1 - K) / 2,
+                scale: K,
+            }, { x: 0, scale: K, duration: C.enter })
             // 在各自格子裡展開填滿
-            .to('.s1 .ph', {
-                left: (i: number) => rect(i)[0]!,
-                top: (i: number) => rect(i)[1]!,
-                width: (i: number) => rect(i)[2]!,
-                height: (i: number) => rect(i)[3]!,
-                duration: C.expand,
-            })
+            .to('.s1 .ph', { scale: 1, duration: C.expand })
         zoomIn(tl, '.s1 .ph img', C.zoom, '>')
         tl.to({}, { duration: C.hold })
             // 灰色層由右往左刷過去
@@ -187,6 +170,8 @@ onMounted(() => {
                 .to(el, { keyframes: { '50%': { scaleX: midScale, scaleY: 1 }, '100%': { yPercent: 0, scaleX: 1, scaleY: 1 }, easeEach: 'none' }, duration: S4.rise })
         })
         tl3.to({}, { duration: S4.hold })
+
+        return () => stopPreloads.forEach(stop => stop())
     })
 })
 
@@ -201,30 +186,30 @@ onBeforeUnmount(() => {
     <div ref="root">
         <section ref="gallery" class="gallery">
             <div class="scene s1">
-                <div class="ph lt"><img :src="p('DSC00188')" :alt="altOf('DSC00188')"></div>
-                <div class="ph lb"><img :src="p('p4')" :alt="altOf('p4')"></div>
-                <div class="ph c3"><img :src="p('DSC05314')" :alt="altOf('DSC05314')"></div>
-                <div class="ph rc"><img :src="p('DSC05338')" :alt="altOf('DSC05338')"></div>
+                <div class="ph lt"><img loading="lazy" width="1920" height="1281" :src="p('DSC00188')" :alt="altOf('DSC00188')"></div>
+                <div class="ph lb"><img loading="lazy" width="2048" height="1365" :src="p('p4')" :alt="altOf('p4')"></div>
+                <div class="ph c3"><img loading="lazy" width="1707" height="2560" :src="p('DSC05314')" :alt="altOf('DSC05314')"></div>
+                <div class="ph rc"><img loading="lazy" width="1707" height="2560" :src="p('DSC05338')" :alt="altOf('DSC05338')"></div>
             </div>
             <div class="scene s2">
-                <div class="ph lt"><img :src="p('DSC03068')" :alt="altOf('DSC03068')"></div>
-                <div class="ph lb"><img :src="p('DSC03937')" :alt="altOf('DSC03937')"></div>
-                <div class="ph c3"><img :src="p('DSC03753')" :alt="altOf('DSC03753')"></div>
-                <div class="ph rc"><img :src="p('DSC03771')" :alt="altOf('DSC03771')"></div>
+                <div class="ph lt"><img loading="lazy" :src="p('DSC03068')" :alt="altOf('DSC03068')"></div>
+                <div class="ph lb"><img loading="lazy" :src="p('DSC03937')" :alt="altOf('DSC03937')"></div>
+                <div class="ph c3"><img loading="lazy" :src="p('DSC03753')" :alt="altOf('DSC03753')"></div>
+                <div class="ph rc"><img loading="lazy" :src="p('DSC03771')" :alt="altOf('DSC03771')"></div>
             </div>
         </section>
         <section ref="s3" class="s34">
             <div class="track">
                 <div class="s3">
-                    <div class="ph p1"><img :src="p('DSC03831')" :alt="altOf('DSC03831')"><img class="next" :src="p('DSC04530-1')" :alt="altOf('DSC04530-1')"></div>
-                    <div class="ph p2"><img :src="p('DSC03567')" :alt="altOf('DSC03567')"><img class="next" :src="p('DSC04626')" :alt="altOf('DSC04626')"></div>
-                    <div class="ph p3"><img :src="p('DSC03368')" :alt="altOf('DSC03368')"><img class="next" :src="p('DSC04570')" :alt="altOf('DSC04570')"></div>
-                    <div class="ph p4"><img :src="p('DSC03042')" :alt="altOf('DSC03042')"><img class="next" :src="p('DSC04047')" :alt="altOf('DSC04047')"></div>
-                    <div class="ph p5"><img :src="p('DSC03902')" :alt="altOf('DSC03902')"><img class="next" :src="p('DSC04259')" :alt="altOf('DSC04259')"></div>
+                    <div class="ph p1"><img loading="lazy" :src="p('DSC03831')" :alt="altOf('DSC03831')"><img class="next" loading="lazy" :src="p('DSC04530-1')" :alt="altOf('DSC04530-1')"></div>
+                    <div class="ph p2"><img loading="lazy" :src="p('DSC03567')" :alt="altOf('DSC03567')"><img class="next" loading="lazy" :src="p('DSC04626')" :alt="altOf('DSC04626')"></div>
+                    <div class="ph p3"><img loading="lazy" :src="p('DSC03368')" :alt="altOf('DSC03368')"><img class="next" loading="lazy" :src="p('DSC04570')" :alt="altOf('DSC04570')"></div>
+                    <div class="ph p4"><img loading="lazy" :src="p('DSC03042')" :alt="altOf('DSC03042')"><img class="next" loading="lazy" :src="p('DSC04047')" :alt="altOf('DSC04047')"></div>
+                    <div class="ph p5"><img loading="lazy" :src="p('DSC03902')" :alt="altOf('DSC03902')"><img class="next" loading="lazy" :src="p('DSC04259')" :alt="altOf('DSC04259')"></div>
                 </div>
                 <div class="s4">
                     <article v-for="(photo, i) in photos" :key="i" ref="cards" class="card" :style="{ '--i': i }" :data-i="i">
-                        <img :src="photo.src" :alt="photo.alt">
+                        <img loading="lazy" :src="photo.src" :alt="photo.alt">
                         <span class="info tagline" :class="[photo.taglinePos, shown[i]]"><span class="info_text">{{ photo.tagline }}</span></span>
                         <span class="info date" :class="[photo.datePos, shown[i]]"><span class="info_text">{{ photo.date }}</span></span>
                     </article>
@@ -468,6 +453,9 @@ onBeforeUnmount(() => {
 
 @media (max-width: 767px) {
     .gallery { height: auto; }
+
+    .s2,
+    .s3 .next { display: none; }
 
     .s1 {
         position: relative;
