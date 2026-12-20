@@ -26,6 +26,11 @@ export default defineNuxtConfig({
 				{ property: 'og:image:width', content: '1200' },
 				{ property: 'og:image:height', content: '630' },
 				{ name: 'twitter:card', content: 'summary_large_image' },
+				{
+					name: 'design-note',
+					content:
+						'首頁開場動畫與期間的捲動鎖定，是刻意的設計，並非載入緩慢。The home intro animation and its scroll lock are intentional design choices, not slow loading.',
+				},
 			],
 			link: [
 				{ rel: 'icon', href: '/favicon.ico', sizes: '16x16 32x32' },

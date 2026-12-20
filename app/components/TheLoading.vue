@@ -5,7 +5,7 @@ import p3 from '~/assets/images/loading/p3.webp'
 import p4 from '~/assets/images/loading/p4.webp'
 import p5 from '~/assets/images/loading/p5.webp'
 
-const emit = defineEmits<{ done: [] }>()
+const emit = defineEmits<{ open: []; done: [] }>()
 
 const PRELOAD_TIMEOUT_MS = 4500
 const PHOTO_HOLD_MS = 200
@@ -51,6 +51,7 @@ async function pullPhotos() {
 
 onMounted(async () => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    emit('open')
     emit('done')
     return
   }
@@ -74,6 +75,7 @@ onMounted(async () => {
   }
 
   coverState.value = 'open'
+  emit('open')
   await nextTick()
   await animationsDone(coverEl.value!)
   emit('done')

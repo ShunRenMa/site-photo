@@ -56,6 +56,7 @@ useHead({
 const isIntroDone = useState('introDone', () => false)
 // 每次進首頁都重播開場
 isIntroDone.value = false
+const isCoverOpen = ref(false)
 const backgroundColor = ref('#e3e9e9')
 
 const lockScroll = useScrollLock()
@@ -65,9 +66,9 @@ onBeforeUnmount(() => lockScroll(false))
 
 <template>
   <div class="home">
-    <TheLoading v-if="!isIntroDone" @done="isIntroDone = true" />
+    <TheLoading v-if="!isIntroDone" @open="isCoverOpen = true" @done="isIntroDone = true" />
     <div>
-      <TheHero :is-intro-done="isIntroDone" @ready="lockScroll(false)" />
+      <TheHero :is-intro-done="isIntroDone" :can-play="isCoverOpen" @ready="lockScroll(false)" />
     </div>
     <div class="sec"></div>
     <ThePhotobook :background="backgroundColor" />
