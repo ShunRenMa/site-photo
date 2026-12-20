@@ -83,6 +83,7 @@ const entered = ref(false)
 const CIRCLE_ALTERNATE_Y = true
 
 const sectionEl = ref<HTMLElement>()
+const stickyEl = ref<HTMLElement>()
 const trackEl = ref<HTMLElement>()
 
 let rafId = 0
@@ -122,7 +123,8 @@ onMounted(() => {
     ([entry]) => { entered.value = !!entry?.isIntersecting },
     { rootMargin: '0px 0px -30% 0px' },
   )
-  observer.observe(sectionEl.value!)
+  // 手機版 sticky 是 display: none，不會觸發，桌機版的圖就不會載入
+  observer.observe(stickyEl.value!)
   update()
   window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('resize', onScroll)
@@ -143,6 +145,7 @@ onBeforeUnmount(() => {
     :style="{ '--total-vh': totalVh }"
   >
     <div
+      ref="stickyEl"
       class="photobook__sticky"
       :class="{
         'photobook__sticky--reverse': current % 2 === 1,

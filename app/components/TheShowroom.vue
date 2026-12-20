@@ -13,7 +13,18 @@ const photoMap = Object.fromEntries(
     Object.entries(files).map(([path, src]) => [path.split('/').pop()!.replace('.webp', ''), src]),
 )
 // 右邊交錯排列的照片（暫定）
-const stream = ['DSC00486', 'DSC03487', 'DSC03803', 'DSC02412', 'DSC02947', 'DSC04059', 'DSC04216', 'DSC04401', 'DSC05328', 'DSC02972'].map(id => ({ id, src: photoMap[id] }))
+const stream = [
+    { id: 'DSC00486', w: 1200, h: 801 },
+    { id: 'DSC03487', w: 801, h: 1200 },
+    { id: 'DSC03803', w: 801, h: 1200 },
+    { id: 'DSC02412', w: 1200, h: 801 },
+    { id: 'DSC02947', w: 1200, h: 801 },
+    { id: 'DSC04059', w: 801, h: 1200 },
+    { id: 'DSC04216', w: 801, h: 1200 },
+    { id: 'DSC04401', w: 801, h: 1200 },
+    { id: 'DSC05328', w: 801, h: 1200 },
+    { id: 'DSC02972', w: 1200, h: 801 },
+].map(item => ({ ...item, src: photoMap[item.id] }))
 // 電腦版有視差的張數（第幾張），幅度見 CONFIG.parallax
 const PARALLAX = [3, 6, 8, 9]
 
@@ -59,8 +70,8 @@ onMounted(() => {
     gsap.registerPlugin(ScrollTrigger)
     mm = gsap.matchMedia(root.value)
     mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
-        // 桌機都會用到，提前載入避免刷出時空白
-        root.value!.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => { img.loading = 'eager' })
+        // 被裁掉的 lazy 圖不會自己載入，接近時提前載入避免刷出時空白
+        const stopPreload = preloadWhenNear(root.value!)
         const C = CONFIG
         const W = () => innerWidth
         const H = () => innerHeight
@@ -128,6 +139,8 @@ onMounted(() => {
             animation: tl,
             invalidateOnRefresh: true,
         })
+
+        return stopPreload
     })
 })
 
@@ -139,7 +152,7 @@ onBeforeUnmount(() => mm?.revert())
         <div class="track">
             <div class="panel intro">
                 <div class="lead">
-                    <div class="frame"><img :src="p1" :alt="altOf('DSC06471-Edit')"><img class="next" loading="lazy" :src="n1" :alt="altOf('DSC00538')"></div>
+                    <div class="frame"><img loading="lazy" :src="p1" :alt="altOf('DSC06471-Edit')"><img class="next" loading="lazy" :src="n1" :alt="altOf('DSC00538')"></div>
                     <div class="text">
                         <p>謝謝你看到這裡，接下來是系列照片。</p>
                         <p>我期望在生活中創造出一些驚喜與不平凡。</p>
@@ -149,14 +162,14 @@ onBeforeUnmount(() => mm?.revert())
                         </div>
                     </div>
                 </div>
-                <div class="side rt"><img :src="p2" :alt="altOf('DSC06506')"></div>
-                <div class="side rb"><img :src="p3" :alt="altOf('DSC06436')"></div>
+                <div class="side rt"><img loading="lazy" :src="p2" :alt="altOf('DSC06506')"></div>
+                <div class="side rb"><img loading="lazy" :src="p3" :alt="altOf('DSC06436')"></div>
                 <div class="cover"><img loading="lazy" :src="n2" :alt="altOf('DSC07461')"></div>
             </div>
             <div class="panel roll">
-                <div class="roll-lead"><img :src="rollLead" :alt="altOf('DSC02293')"></div>
+                <div class="roll-lead"><img loading="lazy" :src="rollLead" :alt="altOf('DSC02293')"></div>
                 <div class="stream">
-                    <div v-for="(item, i) in stream" :key="i" class="item"><img :src="item.src" :alt="altOf(item.id)"></div>
+                    <div v-for="(item, i) in stream" :key="i" class="item"><img loading="lazy" :width="item.w" :height="item.h" :src="item.src" :alt="altOf(item.id)"></div>
                 </div>
                 <TheFooter class="end" />
             </div>
