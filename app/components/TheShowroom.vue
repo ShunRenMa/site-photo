@@ -59,6 +59,8 @@ onMounted(() => {
     gsap.registerPlugin(ScrollTrigger)
     mm = gsap.matchMedia(root.value)
     mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+        // 桌機都會用到，提前載入避免刷出時空白
+        root.value!.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => { img.loading = 'eager' })
         const C = CONFIG
         const W = () => innerWidth
         const H = () => innerHeight
@@ -137,7 +139,7 @@ onBeforeUnmount(() => mm?.revert())
         <div class="track">
             <div class="panel intro">
                 <div class="lead">
-                    <div class="frame"><img :src="p1" :alt="altOf('DSC06471-Edit')"><img class="next" :src="n1" :alt="altOf('DSC00538')"></div>
+                    <div class="frame"><img :src="p1" :alt="altOf('DSC06471-Edit')"><img class="next" loading="lazy" :src="n1" :alt="altOf('DSC00538')"></div>
                     <div class="text">
                         <p>謝謝你看到這裡，接下來是系列照片。</p>
                         <p>我期望在生活中創造出一些驚喜與不平凡。</p>
@@ -149,7 +151,7 @@ onBeforeUnmount(() => mm?.revert())
                 </div>
                 <div class="side rt"><img :src="p2" :alt="altOf('DSC06506')"></div>
                 <div class="side rb"><img :src="p3" :alt="altOf('DSC06436')"></div>
-                <div class="cover"><img :src="n2" :alt="altOf('DSC07461')"></div>
+                <div class="cover"><img loading="lazy" :src="n2" :alt="altOf('DSC07461')"></div>
             </div>
             <div class="panel roll">
                 <div class="roll-lead"><img :src="rollLead" :alt="altOf('DSC02293')"></div>
@@ -303,6 +305,9 @@ onBeforeUnmount(() => mm?.revert())
 }
 
 @media (max-width: 767px) {
+    .cover,
+    .frame .next { display: none; }
+
     .intro {
         display: flex;
         flex-direction: column;

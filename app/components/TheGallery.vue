@@ -69,6 +69,8 @@ onMounted(() => {
 
     mm = gsap.matchMedia(root.value)
     mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+        // 桌機都會用到，提前載入避免刷出時空白
+        root.value!.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => { img.loading = 'eager' })
         const W = () => innerWidth
         const H = () => innerHeight
         // 進場時的小圖：在各自的格子（CSS 定位）裡縮成 K 倍置中
@@ -188,20 +190,20 @@ onBeforeUnmount(() => {
                 <div class="ph rc"><img :src="p('DSC05338')" :alt="altOf('DSC05338')"></div>
             </div>
             <div class="scene s2">
-                <div class="ph lt"><img :src="p('DSC03068')" :alt="altOf('DSC03068')"></div>
-                <div class="ph lb"><img :src="p('DSC03937')" :alt="altOf('DSC03937')"></div>
-                <div class="ph c3"><img :src="p('DSC03753')" :alt="altOf('DSC03753')"></div>
-                <div class="ph rc"><img :src="p('DSC03771')" :alt="altOf('DSC03771')"></div>
+                <div class="ph lt"><img loading="lazy" :src="p('DSC03068')" :alt="altOf('DSC03068')"></div>
+                <div class="ph lb"><img loading="lazy" :src="p('DSC03937')" :alt="altOf('DSC03937')"></div>
+                <div class="ph c3"><img loading="lazy" :src="p('DSC03753')" :alt="altOf('DSC03753')"></div>
+                <div class="ph rc"><img loading="lazy" :src="p('DSC03771')" :alt="altOf('DSC03771')"></div>
             </div>
         </section>
         <section ref="s3" class="s34">
             <div class="track">
                 <div class="s3">
-                    <div class="ph p1"><img :src="p('DSC03831')" :alt="altOf('DSC03831')"><img class="next" :src="p('DSC04530-1')" :alt="altOf('DSC04530-1')"></div>
-                    <div class="ph p2"><img :src="p('DSC03567')" :alt="altOf('DSC03567')"><img class="next" :src="p('DSC04626')" :alt="altOf('DSC04626')"></div>
-                    <div class="ph p3"><img :src="p('DSC03368')" :alt="altOf('DSC03368')"><img class="next" :src="p('DSC04570')" :alt="altOf('DSC04570')"></div>
-                    <div class="ph p4"><img :src="p('DSC03042')" :alt="altOf('DSC03042')"><img class="next" :src="p('DSC04047')" :alt="altOf('DSC04047')"></div>
-                    <div class="ph p5"><img :src="p('DSC03902')" :alt="altOf('DSC03902')"><img class="next" :src="p('DSC04259')" :alt="altOf('DSC04259')"></div>
+                    <div class="ph p1"><img :src="p('DSC03831')" :alt="altOf('DSC03831')"><img class="next" loading="lazy" :src="p('DSC04530-1')" :alt="altOf('DSC04530-1')"></div>
+                    <div class="ph p2"><img :src="p('DSC03567')" :alt="altOf('DSC03567')"><img class="next" loading="lazy" :src="p('DSC04626')" :alt="altOf('DSC04626')"></div>
+                    <div class="ph p3"><img :src="p('DSC03368')" :alt="altOf('DSC03368')"><img class="next" loading="lazy" :src="p('DSC04570')" :alt="altOf('DSC04570')"></div>
+                    <div class="ph p4"><img :src="p('DSC03042')" :alt="altOf('DSC03042')"><img class="next" loading="lazy" :src="p('DSC04047')" :alt="altOf('DSC04047')"></div>
+                    <div class="ph p5"><img :src="p('DSC03902')" :alt="altOf('DSC03902')"><img class="next" loading="lazy" :src="p('DSC04259')" :alt="altOf('DSC04259')"></div>
                 </div>
                 <div class="s4">
                     <article v-for="(photo, i) in photos" :key="i" ref="cards" class="card" :style="{ '--i': i }" :data-i="i">
@@ -449,6 +451,9 @@ onBeforeUnmount(() => {
 
 @media (max-width: 767px) {
     .gallery { height: auto; }
+
+    .s2,
+    .s3 .next { display: none; }
 
     .s1 {
         position: relative;
