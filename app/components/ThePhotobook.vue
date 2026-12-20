@@ -84,7 +84,6 @@ const CIRCLE_ALTERNATE_Y = true
 
 const sectionEl = ref<HTMLElement>()
 const trackEl = ref<HTMLElement>()
-const offset = ref(0)
 
 let rafId = 0
 function update() {
@@ -100,10 +99,17 @@ function update() {
     index++
   }
   const progress = Math.min(scrolled / (segments[index]! * vh), 1)
-  current.value = index
+  // 換本時舊的 track 正在淡出，不要動它
+  if (index !== current.value) {
+    current.value = index
+    return
+  }
   const track = trackEl.value
-  offset.value = track ? -track.offsetHeight * progress : 0
+  if (track) track.style.transform = `translate3d(0, ${-track.offsetHeight * progress}px, 0)`
 }
+
+// 新的 track 掛上後補算一次位置
+watch(trackEl, update)
 
 let observer: IntersectionObserver | undefined
 
@@ -171,7 +177,6 @@ onBeforeUnmount(() => {
         <div
           ref="trackEl"
           class="photobook__track"
-          :style="{ transform: `translate3d(0, ${offset}px, 0)` }"
         >
           <div
             v-for="photo in book.photos"

@@ -30,12 +30,16 @@ watch(open, (v) => {
 let lastY = 0
 let ticking = false
 const navEl = ref<HTMLElement>()
-const navOffset = ref(0)
+let navOffset = 0
 
 function updateBurger() {
   const y = window.scrollY
   const max = navEl.value?.offsetHeight ?? 0
-  navOffset.value = y <= 0 ? 0 : Math.min(Math.max(navOffset.value + y - lastY, 0), max)
+  const next = y <= 0 ? 0 : Math.min(Math.max(navOffset + y - lastY, 0), max)
+  if (next !== navOffset) {
+    navOffset = next
+    navEl.value?.style.setProperty('--nav-offset', `${next}`)
+  }
   if (open.value) hidden.value = false
   else if (y > lastY && y > 80) hidden.value = true
   else if (y < lastY) hidden.value = false
@@ -93,7 +97,6 @@ watch(
       ref="navEl"
       class="nav"
       :class="{ 'is-playing': isIntroDone }"
-      :style="{ '--nav-offset': navOffset }"
     >
       <div ref="menuEl" class="nav_menu">
         <ul class="nav_pages">
